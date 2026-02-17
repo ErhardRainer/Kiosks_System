@@ -1,0 +1,41 @@
+{
+  "categories": [
+    { "id": "all", "name": "Alle", "icon": "✨" },
+    { "id": "burger", "name": "Burger", "icon": "🍔" },
+    { "id": "veggie", "name": "Veggie", "icon": "🌱" },
+    { "id": "snacks", "name": "Beilagen", "icon": "🍟" },
+    { "id": "drinks", "name": "Getränke", "icon": "🥤" }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Big Master",
+      "price": 7.9,
+      "cats": ["burger"],
+      "icon": "🍔",
+      "relatedIds": [3, 4],
+      "ings": [
+        { "id": "i1", "n": "Extra Patty", "p": 1.5, "std": false },
+        { "id": "i2", "n": "Käse", "p": -0.5, "std": true }
+      ],
+      "keywords": ["big","master","beef","patty","burger"]
+    },
+    {
+      "id": 2,
+      "name": "Avocado Joy",
+      "price": 6.5,
+      "cats": ["burger", "veggie"],
+      "icon": "🌱",
+      "relatedIds": [4],
+      "ings": [
+        { "id": "i3", "n": "Chili", "p": 0.4, "std": false }
+      ],
+      "keywords": ["avocado","veggie","vegetarisch","gesund","burger"]
+    },
+    { "id": 3, "name": "Pommes XL", "price": 3.9, "cats": ["snacks"], "icon": "🍟", "relatedIds": [4, 7], "ings": [ { "id": "i4", "n": "Mayo", "p": 0.5, "std": false } ], "keywords": ["pommes","fries","beilage","kartoffel"] },
+    { "id": 4, "name": "Cola 0.5", "price": 2.9, "cats": ["drinks"], "icon": "🥤", "relatedIds": [3], "ings": [], "keywords": ["cola","coke","soda","getränk","softdrink"] },
+    { "id": 5, "name": "Nuggets 6er", "price": 4.5, "cats": ["snacks"], "icon": "🍗", "relatedIds": [3, 4], "ings": [], "keywords": ["nuggets","chicken","hähnchen","beilage"] },
+    { "id": 6, "name": "Cheese Burger", "price": 5.9, "cats": ["burger"], "icon": "🧀", "relatedIds": [3, 4], "ings": [], "keywords": ["cheese","käse","cheeseburger","burger"] },
+    { "id": 7, "name": "Cookie", "price": 1.5, "cats": ["snacks"], "icon": "🍪", "relatedIds": [4], "ings": [], "keywords": ["cookie","keks","dessert","süß"] }
+  ]
+}

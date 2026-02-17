@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kiosk Terminal Pro + Upselling</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white">
+
+    <div class="app-container">
+        
+        <!-- HEADER -->
+        <header class="p-4 border-b border-gray-100 flex-none bg-white z-10">
+            <div class="flex justify-between items-center mb-4">
+                <h1 class="text-2xl font-black italic text-red-600">BURGER MASTER</h1>
+                <div class="relative">
+                    <input id="search-input" oninput="setSearch(this.value)" class="w-40 sm:w-56 py-2 pl-4 pr-8 rounded-full border border-gray-100 bg-gray-50 text-sm placeholder-gray-400 focus:outline-none" placeholder="Suchen..." />
+                    <button id="search-clear" onclick="clearSearch()" class="absolute right-1 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 hidden">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="category-bar" class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+                <!-- Kategorien via JS -->
+            </div>
+        </header>
+
+        <!-- PRODUKT GRID -->
+        <main id="product-grid" class="flex-1 overflow-y-auto p-4 grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4 bg-gray-50">
+            <!-- Produkte via JS -->
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="p-4 border-t border-gray-200 flex justify-between items-center bg-white shadow-[0_-4px_20px_rgba(0,0,0,0.05)] flex-none safe-bottom">
+            <div class="flex flex-col">
+                <span class="text-[10px] uppercase font-bold text-gray-400 tracking-wider">Gesamtbetrag</span>
+                <span id="footer-price" class="text-2xl font-black text-red-600">0,00 €</span>
+            </div>
+            <button onclick="toggleCart(true)" class="bg-amber-400 px-8 py-4 rounded-2xl font-black text-sm shadow-lg active:scale-95 transition-transform flex items-center gap-3">
+                <i class="fas fa-shopping-cart"></i>
+                WARENKORB (<span id="footer-count">0</span>)
+            </button>
+        </footer>
+
+        <!-- PRODUKT DETAIL OVERLAY -->
+        <div id="detail-view" class="overlay">
+            <!-- Content via JS -->
+        </div>
+
+        <!-- WARENKORB OVERLAY -->
+        <div id="cart-overlay" class="overlay">
+            <div class="p-4 border-b flex justify-between items-center bg-white">
+                <div class="flex items-center gap-4">
+                    <h2 class="text-xl font-black">Deine Bestellung</h2>
+                    <button id="clear-cart-btn" onclick="clearCart()" class="py-2 px-3 bg-gray-100 text-sm rounded-2xl font-bold flex items-center gap-2 hover:bg-gray-200">
+                        <i class="fas fa-trash-alt text-red-600"></i>
+                        Warenkorb leeren
+                    </button>
+                </div>
+                <button onclick="toggleCart(false)" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="cart-content" class="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50">
+                <!-- Warenkorb Items via JS -->
+            </div>
+            <div class="p-6 border-t bg-white safe-bottom shadow-2xl">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-gray-500 font-bold text-lg">Summe</span>
+                    <span id="cart-total-price" class="text-3xl font-black text-red-600">0,00 €</span>
+                </div>
+                <button id="checkout-btn" onclick="goToPayment()" class="w-full bg-green-600 text-white py-5 rounded-2xl font-black text-xl shadow-xl active:scale-95 transition-all">JETZT BEZAHLEN</button>
+            </div>
+        </div>
+
+        <!-- LÖSCH BESTÄTIGUNG MODAL -->
+        <div id="confirm-modal" class="fixed inset-0 bg-black/50 z-[100] hidden flex items-center justify-center p-6 backdrop-blur-sm">
+            <div class="bg-white rounded-[2rem] p-8 w-full max-w-sm text-center shadow-2xl">
+                <div class="w-20 h-20 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl">
+                    <i class="fas fa-trash-alt"></i>
+                </div>
+                <h3 id="confirm-modal-title" class="text-xl font-black mb-2">Produkt entfernen?</h3>
+                <p id="confirm-modal-text" class="text-gray-500 mb-8">Möchtest du diesen Artikel wirklich löschen?</p>
+                <div class="flex gap-4">
+                    <button onclick="closeConfirm()" class="flex-1 py-4 bg-gray-100 rounded-2xl font-bold">Nein</button>
+                    <button id="confirm-delete-btn" class="flex-1 py-4 bg-red-600 text-white rounded-2xl font-bold">Ja, löschen</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

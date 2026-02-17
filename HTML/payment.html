@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bezahlen — Kiosk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white">
+  <div class="max-w-4xl mx-auto p-6">
+    <div class="flex items-center justify-between mb-6">
+      <button onclick="history.back()" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center"><i class="fas fa-arrow-left"></i></button>
+      <h1 class="text-2xl font-black">Bezahlung</h1>
+      <div class="w-12"></div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm">
+        <h3 class="font-bold mb-4">Warenkorb</h3>
+
+        <!-- Adresse (optional, wird via config.json gesteuert) -->
+        <div id="address-section" class="mb-4 hidden">
+          <div id="shipping-form" class="mb-4 hidden">
+            <h4 class="font-bold text-sm mb-2">Lieferadresse</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2">
+              <input id="ship-name" placeholder="Name" class="p-2 border rounded" />
+              <input id="ship-email" placeholder="E‑Mail (optional)" class="p-2 border rounded" />
+              <input id="ship-line1" placeholder="Straße, Nr." class="p-2 border rounded sm:col-span-2" />
+              <input id="ship-city" placeholder="Stadt" class="p-2 border rounded" />
+              <input id="ship-postal" placeholder="PLZ" class="p-2 border rounded" />
+              <input id="ship-country" placeholder="Land (ISO)" class="p-2 border rounded" />
+            </div>
+          </div>
+
+          <div id="billing-form" class="mb-2 hidden">
+            <h4 class="font-bold text-sm mb-2">Rechnungsadresse</h4>
+            <div class="flex items-center gap-3 mb-2">
+              <input type="checkbox" id="billing-same" />
+              <label for="billing-same" class="text-sm text-gray-500">Rechnungsadresse = Lieferadresse</label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="bill-name" placeholder="Name" class="p-2 border rounded" />
+              <input id="bill-email" placeholder="E‑Mail (optional)" class="p-2 border rounded" />
+              <input id="bill-line1" placeholder="Straße, Nr." class="p-2 border rounded sm:col-span-2" />
+              <input id="bill-city" placeholder="Stadt" class="p-2 border rounded" />
+              <input id="bill-postal" placeholder="PLZ" class="p-2 border rounded" />
+              <input id="bill-country" placeholder="Land (ISO)" class="p-2 border rounded" />
+            </div>
+          </div>
+        </div>
+
+        <div id="payment-cart" class="space-y-4 mb-6"></div>
+        <div class="flex justify-between items-center border-t pt-4">
+          <span class="font-bold">Gesamt</span>
+          <span id="payment-total" class="text-2xl font-black text-red-600">0,00 €</span>
+        </div>
+      </div>
+
+      <aside class="bg-white p-6 rounded-2xl shadow-sm">
+        <h3 class="font-bold mb-3">Zahlungsart</h3>
+
+        <div class="space-y-3 mb-6">
+          <label class="payment-tile flex items-center gap-4 p-4 border rounded-2xl">
+            <input class="w-5 h-5" type="radio" name="payment-method" value="paypal" id="pm-paypal" checked />
+            <div class="flex-1">
+              <div class="font-bold text-base">PayPal</div>
+              <div class="text-xs text-gray-500">PayPal (Wallets, Karte)</div>
+            </div>
+            <img src="https://www.paypalobjects.com/webstatic/mktg/logo/pp_cc_mark_111x69.jpg" class="w-14 h-8 object-contain" />
+          </label>
+
+          <label class="payment-tile flex items-center gap-4 p-4 border rounded-2xl">
+            <input class="w-5 h-5" type="radio" name="payment-method" value="stripe" id="pm-stripe" />
+            <div class="flex-1">
+              <div class="font-bold text-base">Stripe (Karte)</div>
+              <div class="text-xs text-gray-500">Visa, Mastercard, Apple/Google Pay (falls konfiguriert)</div>
+            </div>
+            <i class="fab fa-cc-visa fa-2x text-gray-400"></i>
+          </label>
+        </div>
+
+        <div id="paypal-area" class="mb-4">
+          <div id="paypal-button-container"></div>
+        </div>
+
+        <div id="stripe-area" class="hidden">
+          <form id="stripe-form" class="space-y-4">
+            <div id="card-element" class="p-3 border rounded-2xl"></div>
+            <div id="card-error" class="text-red-600 text-sm"></div>
+            <button id="stripe-pay-btn" class="w-full bg-amber-400 py-3 rounded-2xl font-black">Mit Karte bezahlen</button>
+          </form>
+        </div>
+
+        <div id="payment-msg" class="mt-4 text-center"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="https://js.stripe.com/v3/"></script>
+  <script src="payment.js" defer></script>
+</body>
+</html>

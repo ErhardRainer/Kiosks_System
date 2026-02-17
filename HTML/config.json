@@ -1,0 +1,7 @@
+{
+  "paypalClientId": "YOUR_PAYPAL_CLIENT_ID",
+  "stripePublishableKey": "YOUR_STRIPE_PUBLISHABLE_KEY",
+  "currency": "EUR",
+  "requireShippingAddress": true,
+  "requireBillingAddress": true
+}

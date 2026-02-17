@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    overscroll-behavior: none;
+    background-color: #fff;
+    user-select: none;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+.cat-item.active {
+    background-color: #fbbf24;
+    border-color: #fbbf24;
+    color: #000;
+}
+
+.safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.app-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: white;
+    z-index: 50;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.overlay.open {
+    transform: translateY(0);
+}
+
+.quantity-btn {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 1.25rem;
+    transition: all 0.1s;
+}
+
+.quantity-btn:active {
+    transform: scale(0.9);
+    background-color: #e5e7eb;
+}
+
+/* Payment method tile — larger, more roomy touch targets */
+.payment-tile {
+    padding: 1rem;
+    gap: 1rem;
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    border-radius: 1rem;
+    transition: transform 0.12s ease;
+}
+.payment-tile input[type="radio"] {
+    width: 20px;
+    height: 20px;
+}
+
+.upsell-card {
+    min-width: 140px;
+    scroll-snap-align: start;
+}
+
+/* Animation für Feedback */
+@keyframes success-pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); background-color: #10b981; color: white; border-color: #10b981; }
+    100% { transform: scale(1); }
+}
+.added-feedback {
+    animation: success-pop 0.4s ease-out;
+}
